@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Analysis Results</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .analysis-content {
+            line-height: 1.7;
+        }
+        .analysis-content h1, .analysis-content h2, .analysis-content h3 {
+            font-weight: bold;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #1e40af;
+        }
+        .analysis-content h1 { font-size: 1.5rem; }
+        .analysis-content h2 { font-size: 1.25rem; }
+        .analysis-content h3 { font-size: 1.125rem; }
+
+        .analysis-content ul, .analysis-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+            list-style-position: outside;
+        }
+        .analysis-content ul {
+            list-style-type: disc;
+        }
+        .analysis-content ol {
+            list-style-type: decimal;
+        }
+        .analysis-content li {
+            margin-bottom: 0.5rem;
+            padding-left: 0.25rem;
+        }
+        .analysis-content strong {
+            color: #1f2937;
+            font-weight: 600;
+        }
+        .analysis-content p {
+            margin-bottom: 1rem;
+        }
+        .analysis-content code {
+            background-color: #f3f4f6;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.875rem;
+            color: #dc2626;
+        }
+        .analysis-content pre {
+            background-color: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .analysis-content pre code {
+            background: transparent;
+            color: #f9fafb;
+            padding: 0;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+        <!-- Header -->
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-indigo-900 mb-2">📊 Code Analysis Report</h1>
+            <a href="/" class="text-indigo-600 hover:text-indigo-800">← Analyze Another File</a>
+        </div>
+
+        {% if result.success %}
+        <!-- Analysis Results -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Main Analysis -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- AI Analysis Card -->
+                    <div class="bg-white rounded-lg shadow-lg p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                            <span class="text-2xl mr-2">🤖</span>
+                                AI Quality Assessment
+                        </h2>
+                        <div class="analysis-content prose prose-lg max-w-none">
+                            {{ result.analysis_html | safe }}
+                        </div>
+                    </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Metadata Card -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="font-bold text-gray-800 mb-4">📋 Analysis Details</h3>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <span class="text-gray-600">Source:</span>
+                            <p class="font-mono text-xs text-gray-800 break-all">{{ source }}</p>
+                        </div>
+                        <div>
+                            <span class="text-gray-600">Model:</span>
+                            <p class="text-gray-800">{{ result.model }}</p>
+                        </div>
+                        <div>
+                            <span class="text-gray-600">Tokens Used:</span>
+                            <p class="text-gray-800">{{ result.tokens_used }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Preview Card -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="font-bold text-gray-800 mb-4">💻 Code Preview</h3>
+                    <div class="bg-gray-50 rounded p-3 overflow-x-auto max-h-96">
+                        <pre class="text-xs font-mono text-gray-800">{{ code[:500] }}{% if code|length > 500 %}...{% endif %}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <!-- Error Display -->
+        <div class="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg">
+            <h2 class="font-bold mb-2">Error During Analysis</h2>
+            <p>{{ result.error }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

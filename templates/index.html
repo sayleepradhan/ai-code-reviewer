@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Reviewer - Built by Saylee Pradhan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-indigo-900 mb-2">🤖 AI Code Reviewer</h1>
+        </div>
+
+        {% if error %}
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- Input Form -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <form method="post" action="/analyze" class="space-y-6">
+                <!-- GitHub URL Input -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        📎 GitHub File URL
+                    </label>
+                    <input 
+                        type="text" 
+                        name="github_url" 
+                        placeholder="https://github.com/user/repo/blob/main/file.py"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    >
+                    <p class="text-xs text-gray-500 mt-1">Paste a link to any GitHub file</p>
+                </div>
+
+                <!-- Divider -->
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">OR</span>
+                    </div>
+                </div>
+
+                <!-- Code Input -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        💻 Paste Code Directly
+                    </label>
+                    <textarea 
+                        name="code" 
+                        rows="12"
+                        placeholder="def hello_world():&#10;    print('Hello, World!')"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg font-mono text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button 
+                    type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200 shadow-md hover:shadow-lg"
+                >
+                    🔍 Analyze Code with AI
+                </button>
+            </form>
+        </div>
+
+        <!-- Features -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-lg p-4 shadow">
+                <div class="text-2xl mb-2">⚡</div>
+                <h3 class="font-semibold text-gray-800">Fast Analysis</h3>
+                <p class="text-sm text-gray-600">Comprehensive review in seconds</p>
+            </div>
+            <div class="bg-white rounded-lg p-4 shadow">
+                <div class="text-2xl mb-2">🎯</div>
+                <h3 class="font-semibold text-gray-800">Multi-Language</h3>
+                <p class="text-sm text-gray-600">Python, JavaScript, Java, C++ & more</p>
+            </div>
+            <div class="bg-white rounded-lg p-4 shadow">
+                <div class="text-2xl mb-2">🛡️</div>
+                <h3 class="font-semibold text-gray-800">Production-Ready</h3>
+                <p class="text-sm text-gray-600">Security, bugs, & edge cases</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
